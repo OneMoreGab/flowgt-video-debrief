@@ -1,0 +1,79 @@
+# readme-kit spec · colours from skills/video-debrief/assets/report_template.html:
+# --brand #2563eb (day theme), highlight yellow rgba(250,196,42) used by ==marked== sentences
+name: Video Debrief
+kicker: Claude Code skill + one-command pipeline · local transcription
+glyph: "▶"
+tagline: Turn a video link into one HTML report where every claim has a play button that jumps back to that moment.
+tags: [YouTube + Bilibili, Whisper on your machine, Chinese + English, live captions, day + night]
+colors:
+  primary: "#2563eb"
+  accent: "#FAC42A"
+
+architecture:
+  title: A link goes in, a playable report comes out
+  columns:
+    - title: What you give it
+      arrow: fetch + transcribe
+      items:
+        - {name: A video link, note: "YouTube or Bilibili, via yt-dlp (audio only)"}
+        - {name: An audio file, note: "Transcribed locally by faster-whisper"}
+        - {name: An .srt / .vtt, note: "Used as is; the cheapest path"}
+    - title: Pipeline (v2d/)
+      arrow: summarise
+      items:
+        - {name: media.py · asr.py, note: "Audio, platform captions, or Whisper SRT"}
+        - {name: translate.py, note: "Line-by-line Chinese, only if the source is not Chinese"}
+        - {name: summarize.py, note: "Map-reduce over ~9,000-character chunks", highlight: true}
+    - title: The skill
+      arrow: renders
+      items:
+        - {name: SKILL.md, note: "Workflow and hard rules any agent can follow", highlight: true}
+        - {name: data-contract.md, note: "Every field of data.json"}
+        - {name: render_report.py, note: "data.json + template, standard library only"}
+    - title: What you get
+      items:
+        - {name: report.html, note: "One file; every timestamp is a ▶ button", highlight: true}
+        - {name: audio.mp3 + SRTs + data.json, note: "In the same folder, ready to share"}
+  caption: Timestamps may only be copied from the transcript and quotes are verbatim, so every claim can be checked by clicking it.
+
+flow:
+  title: One video, start to finish
+  steps:
+    - {title: Download, text: "yt-dlp fetches the audio and any platform captions."}
+    - {title: Transcribe, text: "No captions? faster-whisper makes an SRT on your machine."}
+    - {title: Translate, text: "Not Chinese? A line-aligned Chinese SRT is added."}
+    - {title: Summarise, text: "Overview, themes, 4–8 key points, chapters, quotes."}
+    - {title: Render, text: "One report.html with a player bar and live captions."}
+    - {title: Check, text: "Warns if the transcript stops more than 10% before the end."}
+
+stats:
+  title: Small on purpose
+  tiles:
+    - {value: "6", label: "report sections, each timestamp playable"}
+    - {value: "2", label: "Python scripts in the skill, standard library only"}
+    - {value: "5", label: "Whisper model sizes, tiny to large-v3"}
+    - {value: "0.09 s", label: "to render the offline demo report"}
+  bars_title: "Lines of code, by part"
+  bars:
+    - {label: "Report template (HTML + CSS + JS)", value: 685, highlight: true}
+    - {label: "v2d/cli.py (the one-command pipeline)", value: 294}
+    - {label: "v2d/srt.py + summarize.py", value: 201}
+    - {label: "v2d/media.py (download, audio, captions)", value: 186}
+    - {label: "Skill scripts (render + SRT → transcript)", value: 168}
+    - {label: "SKILL.md", value: 94}
+  unit: ""
+  source: "wc -l on 2026-12-05; demo timed with `time python3 -m v2d.cli --demo` on an Apple M1 Pro."
+
+terminal:
+  title: The offline demo, no virtualenv needed (2026-12-05)
+  lines:
+    - "$ python3 -m v2d.cli --demo"
+    - "[v2d] ⚠ audio 为 null：播放条隐藏，时间戳降级为纯展示"
+    - "[v2d] demo 报告 → output/demo/report.html"
+    - ""
+    - "完成 → …/video-debrief/output/demo"
+    - "  - data.json"
+    - "  - report.html"
+    - "$ python3 skills/video-debrief/scripts/render_report.py output/demo/data.json output/demo/copy.html"
+    - "[warn] audio 为 null：播放条隐藏，时间戳降级为纯展示"
+    - "→ output/demo/copy.html"
