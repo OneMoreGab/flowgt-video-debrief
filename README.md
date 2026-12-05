@@ -53,7 +53,7 @@ Sentences marked `==like this==` in the summary are highlighted in yellow; quote
 **Claude Code (plugin marketplace):**
 
 ```bash
-/plugin marketplace add GabrielPower1969/flowgt-video-debrief
+/plugin marketplace add OneMoreGab/flowgt-video-debrief
 /plugin install video-debrief@gabriel-tools
 ```
 
@@ -62,7 +62,7 @@ Then just say: *"Make this into a debrief report: https://www.bilibili.com/video
 **Try it offline in ten seconds** (no virtualenv, no model, no API key):
 
 ```bash
-git clone https://github.com/GabrielPower1969/flowgt-video-debrief.git
+git clone https://github.com/OneMoreGab/flowgt-video-debrief.git
 cd flowgt-video-debrief
 python3 -m v2d.cli --demo        # writes output/demo/report.html
 ```
@@ -87,7 +87,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # ./handle 
 
 **Claude.ai / Claude desktop:** download [`dist/video-debrief-skill.zip`](dist/video-debrief-skill.zip), then Settings → Capabilities → Skills → `+` → upload it (Pro, Max, Team or Enterprise, with code execution on). Drop in an `.srt` / `.vtt` and ask for a debrief. The cloud sandbox has no `yt-dlp` and cannot download videos, so this route takes subtitles only.
 
-**Any other agent (Codex, Cursor, Windsurf, a local model):** clone the repo and tell the agent to read `skills/video-debrief/SKILL.md` and follow its workflow and hard rules. [`AGENTS.md`](AGENTS.md) has the short version. Without cloning, point it at `https://raw.githubusercontent.com/GabrielPower1969/flowgt-video-debrief/main/skills/video-debrief/SKILL.md`.
+**Any other agent (Codex, Cursor, Windsurf, a local model):** clone the repo and tell the agent to read `skills/video-debrief/SKILL.md` and follow its workflow and hard rules. [`AGENTS.md`](AGENTS.md) has the short version. Without cloning, point it at `https://raw.githubusercontent.com/OneMoreGab/flowgt-video-debrief/main/skills/video-debrief/SKILL.md`.
 
 **Just the renderer:**
 
@@ -149,7 +149,7 @@ Think of it as **a court stenographer and a clerk.** The stenographer writes dow
 - Summaries and translation use the Claude API and cost tokens; long videos are split into ~9,000-character pieces.
 - The report contains a verbatim transcript of the video. Fine for yourself; make sure you have the right before you publish one.
 
-The visual language comes from the `interview-analysis` skill in [InterviewAnalysis](https://github.com/GabrielPower1969/flowgt-interview-analysis) (MIT), reworked for video content. After changing the skill, run `./scripts/pack-skill.sh` to rebuild the zip.
+The visual language comes from the `interview-analysis` skill in [InterviewAnalysis](https://github.com/OneMoreGab/flowgt-interview-analysis) (MIT), reworked for video content. After changing the skill, run `./scripts/pack-skill.sh` to rebuild the zip.
 
 </details>
 
@@ -159,7 +159,7 @@ The visual language comes from the `interview-analysis` skill in [InterviewAnaly
 
 **一句话：** 把一个视频链接（YouTube / B 站）、音频或字幕文件，变成一份可播放、可交互的 HTML 复盘报告；每个论断都带 `▶` 时间戳，点了就跳回原片那一刻。原文中文出中文报告，非中文出「原文 + 中文」双语报告。
 
-**怎么装：** Claude Code 里 `/plugin marketplace add GabrielPower1969/flowgt-video-debrief`，再 `/plugin install video-debrief@gabriel-tools`，然后直接说「把这个链接做成复盘报告」。想先看样子：`python3 -m v2d.cli --demo`，不用装任何包。完整流水线：建 `.venv` 装 `requirements.txt`，再 `./handle "<链接>"`，需要 `ANTHROPIC_API_KEY` 或 Claude Code 登录态。
+**怎么装：** Claude Code 里 `/plugin marketplace add OneMoreGab/flowgt-video-debrief`，再 `/plugin install video-debrief@gabriel-tools`，然后直接说「把这个链接做成复盘报告」。想先看样子：`python3 -m v2d.cli --demo`，不用装任何包。完整流水线：建 `.venv` 装 `requirements.txt`，再 `./handle "<链接>"`，需要 `ANTHROPIC_API_KEY` 或 Claude Code 登录态。
 
 **架构一句话：** 像速记员加书记员：`v2d/` 负责下载、本地 Whisper 转写、逐行翻译、分片摘要；`SKILL.md` 定规矩（时间戳只能抄不能编，引文一字不改）；`render_report.py` 把 `data.json` 填进固定模板，产出单文件报告。
 
